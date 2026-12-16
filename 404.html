@@ -5,55 +5,85 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Page Not Found | LN Photogrammetry</title>
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/png" href="favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#07090d">
+<link rel="icon" type="image/png" href="/LNPhotogrammetry/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<script>
+(function(){
+  try{
+    var t=localStorage.getItem('ln-theme');
+    if(t==='light'||t==='dark') document.documentElement.setAttribute('data-theme',t);
+  }catch(e){}
+})();
+</script>
 <style>
 :root{
-  --bg:#07090d;--surface:#0d1117;--ink:#e8edf5;--muted:#7a8499;
-  --accent:#c8d8f0;--accent-ink:#07090d;--border:rgba(255,255,255,.08);
+  --bg:#07090d;--ink:#e8edf5;--muted:#7a8499;
+  --accent:#c8d8f0;--accent-dark:#a0b8e0;--accent-ink:#07090d;
+  --border:rgba(255,255,255,.07);color-scheme:dark;
 }
 html[data-theme="light"]{
-  --bg:#f4f6f9;--surface:#ffffff;--ink:#10141c;--muted:#5b6472;
-  --accent:#2d4b86;--accent-ink:#ffffff;--border:rgba(10,14,20,.09);
+  --bg:#f4f6f9;--ink:#10141c;--muted:#5b6472;
+  --accent:#2d4b86;--accent-dark:#1f3760;--accent-ink:#ffffff;
+  --border:rgba(10,14,20,.09);color-scheme:light;
 }
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-  background:var(--bg);color:var(--ink);font-family:'Barlow',sans-serif;
-  margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-  text-align:center;padding:20px;
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  background:var(--bg);color:var(--ink);
+  font-family:'Barlow',system-ui,sans-serif;font-size:16px;line-height:1.6;
 }
-.wrap{max-width:480px}
-img{height:44px;margin-bottom:32px;opacity:.9}
+header{width:100%;padding:20px 28px;border-bottom:1px solid var(--border)}
+header a{display:inline-block}
+header img{height:34px;display:block}
+main{
+  flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:48px 24px;
+}
 .code{
-  font-family:'Barlow Condensed',sans-serif;font-size:110px;font-weight:800;
-  color:var(--accent);line-height:1;margin-bottom:8px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;
+  font-size:clamp(110px,22vw,220px);line-height:.9;color:var(--accent);
 }
-h1{font-family:'Barlow Condensed',sans-serif;font-size:26px;text-transform:uppercase;font-weight:700;margin-bottom:14px}
-p{color:var(--muted);font-size:15.5px;line-height:1.6;margin-bottom:32px}
-a.btn{
+h1{
+  font-family:'Barlow Condensed',sans-serif;font-weight:800;text-transform:uppercase;
+  font-size:clamp(28px,5vw,44px);margin:20px 0 14px;
+}
+p{color:var(--muted);max-width:480px;margin-bottom:32px}
+.btn{
   display:inline-block;padding:14px 32px;border-radius:4px;
-  background:var(--accent);color:var(--accent-ink);text-decoration:none;
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;
+  background:var(--accent);color:var(--accent-ink);
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;
+  letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+  transition:background .2s,transform .15s;
 }
-.phone{margin-top:24px;font-size:13.5px;color:var(--muted)}
-.phone a{color:var(--accent);text-decoration:none}
+.btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.phone{margin-top:20px;font-size:14px;color:var(--muted)}
+.phone a{color:var(--accent);text-decoration:none;font-weight:600}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <img src="logo-mark.png" alt="LN Photogrammetry" id="logoImg">
+
+<header>
+  <a href="/LNPhotogrammetry/" aria-label="LN Photogrammetry home">
+    <img src="/LNPhotogrammetry/logo-mark.png" alt="LN Photogrammetry" id="logo">
+  </a>
+</header>
+
+<main>
   <div class="code">404</div>
   <h1>Page Not Found</h1>
   <p>That page doesn't exist, or the link's out of date. The 3D models are all still on the homepage.</p>
-  <a class="btn" href="index.html">Back to Homepage</a>
-  <p class="phone">Or call/text <a href="tel:4074879843">(407) 487-9843</a> directly.</p>
-</div>
+  <a class="btn" href="/LNPhotogrammetry/">Back to Homepage</a>
+  <div class="phone">Need help? Call or text <a href="tel:4074879843">(407) 487-9843</a></div>
+</main>
+
 <script>
-(function(){
-  var t = localStorage.getItem('ln-theme');
-  if(t === 'light' || t === 'dark'){ document.documentElement.setAttribute('data-theme', t); }
-  if(t === 'light'){ document.getElementById('logoImg').src = 'logo-mark-dark.png'; }
-})();
+if(document.documentElement.getAttribute('data-theme')==='light'){
+  document.getElementById('logo').src='/LNPhotogrammetry/logo-mark-dark.png';
+}
 </script>
 </body>
 </html>
